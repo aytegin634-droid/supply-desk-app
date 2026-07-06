@@ -36,8 +36,10 @@ export function useAppData(session) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const userId = session?.user?.id;
+
   const refetch = useCallback(async () => {
-    if (!session) return;
+    if (!userId) return;
     try {
       const [branches, categories, suppliers, products, profiles, requests, pos, settings] =
         await Promise.all([

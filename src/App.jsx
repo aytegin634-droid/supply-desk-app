@@ -26,7 +26,8 @@ export default function App() {
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session); setAuthReady(true);
     });
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) =>
+    setSession((prev) => (prev?.user?.id === s?.user?.id ? prev : s)));
     return () => sub.subscription.unsubscribe();
   }, []);
 
